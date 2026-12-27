@@ -1,70 +1,234 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
-        <meta charset="utf8">
-        <title>Tekora Main Page</title>
-        <script src="scripts/jquery-3.7.1.min.js"></script>
-        <script src="scripts/script.js"></script>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title data-i18n="pageTitle">Official Tekora Website</title>
+        <script src="scripts/jquery-3.7.1.min.js" defer></script>
+        <script src="scripts/scripts.js" defer></script>
+        <script src="scripts/intro-progress.js" defer></script>
         <link rel="stylesheet" type="text/css" a href="sheets/sheets.css" id="css">
         <link rel="icon" type="image/x-icon" href="assets/tekora.png"/>
     </head>
     <body>
-        <div id="nav"></div>
-        <div>
-            <h1>Tekora main page</h1>
-            <table>
-                <tr>
-                    <th>
-                        <div class="menu-section" id="sec1">
-                            <h3>Gameplay & Progression</h3>
-                            <p>Tekora is a Minecraft mod with four main stages and machinery related to them. Those being the mech age, the steam age, the electric age, and the computer age.</p>
-                            <a href="progression.html">Read More Here!</a>
-                        </div>
-                    </th>
-                    <th>
-                        <div class="menu-section" id="sec2">
-                            <h3>Materials</h3>
-                            <p>Tekora contains a few ores which via extraction processes can get over 60 different types of metals from them which can be used for alloys and compounds.</p>
-                            <a href="materials.html">Read More Here!</a>
-                        </div>
-                    </th>
-                </tr>
-                <tr>
-                    <th>
-                        <div class="menu-section" id="sec3">
-                            <h3>Documentation for Addon Creators</h3>
-                            <p>Sorry, this is currently not available</p>
-                        </div>
-                    </th>
-                    <th>
-                        <div class="menu-section" id="sec4">
-                            <h3>Future Tekora Addon...</h3>
-                            <p>Hmmm... I wonder what this will be about?</p>
-                        </div>
-                    </th>
-                </tr>
-            </table>
-
-            <div class="shortened">
-                <h2>About</h2>
-                <p>
-                    Tekora is a Minecraft mod that aims to add certain chemical and physical principals as part of in-game progression.
-                    This is currently a work in progress mod with a page that will be available on Mondrinth and Curseforge as soon as a working beta is out.
-                </p>
-                <br>
-                <p>Curseforge and Modrinth pages will be released as soon as a working beta is out.</p>
+        <nav class="top-navigation" aria-label="Main navigation">
+            <div class="navigation-links">
+                <a href="https://github.com/OsdiliteStudios/Tekora/wiki">Guides</a>
+                <a href="https://github.com/OsdiliteStudios/Tekora/wiki">Wiki</a>
+                <a href="https://github.com/OsdiliteStudios/Tekora/wiki">Documentation</a>
+                <a href="#community.html">Community</a>
+                <form class="navigation-search" action="search.html" method="get" role="search">
+                    <input id="navigation-search-input" name="q" type="search" aria-label="Search the site" placeholder="Search" required>
+                </form>
             </div>
-            <footer>
-                <p id="copyright"></p>
-                <figure class="footer-section">
-                    <a href="https://github.com/bowenleng/Tekora">
-                        <img src="assets/github-logo.png" alt="Github" class="footer-image">
+            <span class="navigation-divider" aria-hidden="true"></span>
+            <div class="navigation-links navigation-external-links">
+                <a href="https://osdilitestudios.github.io/">Visit Studios site</a>
+                <a href="#" disabled>CurseForge (not out)</a>
+                <a href="#" disabled>Modrinth (not out)</a>
+            </div>
+        </nav>
+        <header class="site-header page-header">
+            <div class="page-header-title">
+                <h1 data-i18n="welcome"></h1>
+                <p data-i18n="pageIntro"></p>
+            </div>
+        </header>
+        <main class="tekora-page">
+            <section class="section-scheme2" id="introduction">
+                <div class="intro-layout">
+                    <div class="content-panel content-panel-right">
+                        <h1 data-i18n="introTitle">Introduction</h1>
+                        <p data-i18n="introContent"></p>
+                    </div>
+                    <div class="simulations-heading">
+                        <h2 data-i18n="simulations">Simulations of Tekora</h2>
+                        <div class="intro-feature-grid" role="group" aria-label="Introduction topics">
+                            <div class="intro-feature-item">
+                                <button class="intro-feature-card" type="button" data-feature-key="featureTitle1" data-progress-stage="4" aria-controls="intro-progress-panel" aria-expanded="false"><img class="feature-image" src="assets/cards/image1.png" alt="" aria-hidden="true"><span class="feature-copy"><span class="feature-title-row"><span class="feature-name" data-i18n="featureTitle1">Mechanics</span></span><span class="feature-description" data-i18n="featureContent1">Feature 1</span></span></button>
+                            </div>
+                            <div class="intro-feature-item">
+                                <button class="intro-feature-card" type="button" data-feature-key="featureTitle2" data-progress-stage="4" aria-controls="intro-progress-panel" aria-expanded="false"><img class="feature-image" src="assets/cards/image2.png" alt="" aria-hidden="true"><span class="feature-copy"><span class="feature-title-row"><span class="feature-name" data-i18n="featureTitle2">Chemistry</span></span><span class="feature-description" data-i18n="featureContent2">Feature 2</span></span></button>
+                            </div>
+                            <div class="intro-feature-item">
+                                <button class="intro-feature-card" type="button" data-feature-key="featureTitle3" data-progress-stage="3" aria-controls="intro-progress-panel" aria-expanded="false"><img class="feature-image" src="assets/cards/image3.png" alt="" aria-hidden="true"><span class="feature-copy"><span class="feature-title-row"><span class="feature-name" data-i18n="featureTitle3">Thermodynamics</span></span><span class="feature-description" data-i18n="featureContent3">Feature 3</span></span></button>
+                            </div>
+                            <div class="intro-feature-item">
+                                <button class="intro-feature-card" type="button" data-feature-key="featureTitle4" data-progress-stage="3" aria-controls="intro-progress-panel" aria-expanded="false"><img class="feature-image" src="assets/cards/image4.png" alt="" aria-hidden="true"><span class="feature-copy"><span class="feature-title-row"><span class="feature-name" data-i18n="featureTitle4">Fluid Dynamics</span></span><span class="feature-description" data-i18n="featureContent4">Feature 4</span></span></button>
+                            </div>
+                            <div class="intro-feature-item">
+                                <button class="intro-feature-card" type="button" data-feature-key="featureTitle5" data-progress-stage="2" aria-controls="intro-progress-panel" aria-expanded="false"><img class="feature-image" src="assets/cards/image5.png" alt="" aria-hidden="true"><span class="feature-copy"><span class="feature-title-row"><span class="feature-name" data-i18n="featureTitle5">Biology</span></span><span class="feature-description" data-i18n="featureContent5">Feature 5</span></span></button>
+                            </div>
+                            <div class="intro-feature-item">
+                                <button class="intro-feature-card" type="button" data-feature-key="featureTitle6" data-progress-stage="1" aria-controls="intro-progress-panel" aria-expanded="false"><img class="feature-image" src="assets/cards/image6.png" alt="" aria-hidden="true"><span class="feature-copy"><span class="feature-title-row"><span class="feature-name" data-i18n="featureTitle6">Electricity</span></span><span class="feature-description" data-i18n="featureContent6">Feature 6</span></span></button>
+                            </div>
+                            <div class="intro-feature-item">
+                                <button class="intro-feature-card" type="button" data-feature-key="featureTitle7" data-progress-stage="1" aria-controls="intro-progress-panel" aria-expanded="false"><img class="feature-image" src="assets/cards/image7.png" alt="" aria-hidden="true"><span class="feature-copy"><span class="feature-title-row"><span class="feature-name" data-i18n="featureTitle7">Irradiation</span></span><span class="feature-description" data-i18n="featureContent7">Feature 7</span></span></button>
+                            </div>
+                            <div class="intro-feature-item">
+                                <button class="intro-feature-card" type="button" data-feature-key="featureTitle8" data-progress-stage="1" aria-controls="intro-progress-panel" aria-expanded="false"><img class="feature-image" src="assets/cards/image8.png" alt="" aria-hidden="true"><span class="feature-copy"><span class="feature-title-row"><span class="feature-name" data-i18n="featureTitle8">Fusion</span></span><span class="feature-description" data-i18n="featureContent8">Feature 8</span></span></button>
+                            </div>
+                            <div class="intro-feature-item">
+                                <button class="intro-feature-card" type="button" data-feature-key="featureTitle9" data-progress-stage="1" aria-controls="intro-progress-panel" aria-expanded="false"><img class="feature-image" src="assets/cards/image9.png" alt="" aria-hidden="true"><span class="feature-copy"><span class="feature-title-row"><span class="feature-name" data-i18n="featureTitle9">Computation</span></span><span class="feature-description" data-i18n="featureContent9">Feature 9</span></span></button>
+                            </div>
+                        </div>
+                        <section id="intro-progress-panel" class="intro-progress-panel" aria-labelledby="intro-progress-title" hidden>
+                            <p id="intro-progress-status" class="intro-progress-status" data-i18n="stagePlanned" aria-live="polite">Planned</p>
+                            <div id="intro-progress-stages" class="intro-progress-stages" data-progress-stage="1" aria-hidden="true"><span class="intro-progress-segment"></span><span class="intro-progress-segment"></span><span class="intro-progress-segment"></span><span class="intro-progress-segment"></span><span class="intro-progress-segment"></span></div>
+                        </section>
+                    </div>
+                </div>
+            </section>
+            <section class="section-scheme1" id="community">
+                <div class="community-layout">
+                    <div class="content-panel content-panel-left">
+                        <h1 data-i18n="communityTitle">Community</h1>
+                        <p data-i18n="communityContent"></p>
+                        <ul data-i18n-list="communityContentList"></ul>
+                    </div>
+                </div>
+            </section>
+            <section class="section-scheme2" id="download">
+                <div class="download-layout">
+                    <div class="content-panel content-panel-right">
+                        <h1 data-i18n="downloadTitle">Download</h1>
+                        <p data-i18n="downloadContent"></p>
+                    </div>
+                </div>
+            </section>
+            <section class="section-scheme1" id="credits">
+                <div class="credits-layout">
+                    <div class="content-panel content-panel-left">
+                        <h1 data-i18n="creditsTitle">Credits</h1>
+                        <h3 data-i18n="developerTitle"></h3>
+                        <ul data-i18n-list="developers"></ul>
+                        <h3 data-i18n="artTeam"></h3>
+                        <ul data-i18n-list="artists"></ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer class="site-footer">
+            <div class="site-footer-content">
+                <nav class="footer-links" aria-label="Footer links">
+                    <a class="footer-button footer-github" href="https://github.com/OsdiliteStudios/Tekora">
+                        <img src="assets/github.png" alt="" aria-hidden="true">
+                        <span data-i18n="githubLabel">GitHub</span>
                     </a>
-                    <a href="https://www.youtube.com/@Osdymtub">
-                        <img src="assets/youtube-logo.png" alt="Youtube" class="footer-image">
-                    </a>
-                </figure>
-            </footer>
-        </div>
+                    <button class="footer-button" id="curseforge-download" type="button" disabled data-i18n="curseforgeDownload">CurseForge download</button>
+                    <button class="footer-button" id="modrinth-download" type="button" disabled data-i18n="modrinthDownload">Modrinth download</button>
+                </nav>
+                <div class="footer-settings">
+                    <div class="footer-language-control">
+                        <label for="language-setting" data-i18n="languageLabel">Language</label>
+                        <select id="language-setting" class="footer-language" aria-label="Language">
+                            <option value="en">English</option>
+                            <option value="es">Español</option>
+                        </select>
+                    </div>
+                    <button id="theme-toggle" class="footer-button theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+                        Switch to dark mode
+                    </button>
+                </div>
+            </div>
+        </footer>
+        <script type="application/json" id="site-translations">
+            {
+                "en": {
+                    "pageTitle": "Official Tekora Website",
+                    "welcome": "Welcome to the Tekora mod website!",
+                    "pageIntro": "The page about all things Tekora",
+                    "introTitle": "Introduction",
+                    "introContent": "Tekora is a Minecraft mod that adds simulations of certain scientific processes into the game while integrating them into gameplay.",
+                    "simulations": "Simulations of Tekora",
+                    "featureTitle1": "Mechanics",
+                    "featureContent1": "Gears and shafts have torque-based interactions as their behavior. Gears mesh properly, and shafts preserve angular momentum upon being broken.",
+                    "featureTitle2": "Chemistry",
+                    "featureContent2": "Reaction recipes (activatable in basins, kiln furnaces, etc.) abide by rate laws to determine speed and reach equilibrium between the reactants and products of chemical reactions.",
+                    "featureTitle3": "Thermodynamics",
+                    "featureContent3": "Blocks are capable of transferring heat, and fluids can freeze or boil based on energy and heat of fusion/vaporization. Additionally, fluids are affected by the phase diagram.",
+                    "featureTitle4": "Fluid Dynamics",
+                    "featureContent4": "Pipes in Tekora can flow in specific directions based on the fullness of the block in its direction along with being affected by gravity.",
+                    "featureTitle5": "Biology",
+                    "featureContent5": "Simulations of cell growth, cell-nutrient absorption, and microbe percentages in fermentation chambers using statistical models, and using cell percentages to generate biosynthesis recipes.",
+                    "featureTitle6": "Electricity",
+                    "featureContent6": "Planned",
+                    "featureTitle7": "Irradiation",
+                    "featureContent7": "Planned",
+                    "featureTitle8": "Fusion",
+                    "featureContent8": "Planned",
+                    "featureTitle9": "Computation",
+                    "featureContent9": "Planned",
+                    "progressFor": "Progress for",
+                    "stagePlanned": "Planned",
+                    "stageSeeding": "Seeding",
+                    "stageDeveloping": "Developing",
+                    "stageTesting": "Testing",
+                    "stageFinalizing": "Finalizing",
+                    "languageLabel": "Language",
+                    "githubLabel": "GitHub",
+                    "curseforgeDownload": "CurseForge download",
+                    "modrinthDownload": "Modrinth download",
+                    "switchToDark": "Switch to dark mode",
+                    "switchToLight": "Switch to light mode",
+                    "communityTitle": "Community",
+                    "communityContent": "We will publish our public discord server in the future at some point where you can: ",
+                    "communityContentList": "Receive updates about the project\nGive feedback or suggestions\nReport bugs (we'll look on both the discord server and GitHub issues)\nSimply just hangout",
+                    "downloadTitle": "Download",
+                    "downloadContent": "Download links will be available here when Tekora is released.",
+                    "developerTitle": "Developer Team",
+                    "developers": "Bowen Leng (lead)\nAndy Phan (organizer)\nKenny Lee (major contributor)\nBella Rosas\nJan Jasa\nAdvaith",
+                    "artTitle": "Arts Team",
+                    "artists": ""
+                },
+                "es": {
+                    "pageTitle": "Sitio oficial de Tekora",
+                    "welcome": "¡Bienvenidos al sitio del mod Tekora!",
+                    "pageIntro": "La página trata sobre todas las cosas de Tekora",
+                    "introTitle": "Introducción",
+                    "introContent": "Tekora es un Minecraft mod que añade las simulaciones de los procesos científicos específicos en el juego mientras al mismo tiempo los integra en la jugabilidad.",
+                    "simulations": "Simulaciones de Tekora",
+                    "featureTitle1": "Mecánicas",
+                    "featureContent1": "Engranajes y ejes tienen interacciones basadas en par de torsión según su comportamiento. Los engranajes engranan correctamente y los ejes conservan el momento angular.",
+                    "featureTitle2": "Química",
+                    "featureContent2": "Las reacciones químicas (activable en las cuencas, los hornos industriales, y más) acatan por las reglas de la tasa para determinar la velocidad y alcanzar el equilibrio entre los reactivos y los productos de las reacciones químicas.",
+                    "featureTitle3": "Termodinámicas",
+                    "featureContent3": "Los bloques tienen la capacidad para transferir el calor y las fluidas pueden congelar o hervir basada en la energía y el calor de fusión o vaporización. Además, el comportamiento de fase puede afectar las fluidas.",
+                    "featureTitle4": "Dinámica de fluidez",
+                    "featureContent4": " Las tuberías pueden fluir en direcciones específicas basadas en el plenitude del bloque en su dirección y la gravedad.",
+                    "featureTitle5": "Biología",
+                    "featureContent5": "Simulación del crecimiento celular, absorción de nutrientes de las células, y los porcentajes de los microbios en las cámaras de fermentación basadas los modelos estadísticos y la utilización de los porcentajes de las células para generar las recetas de biosíntesis.",
+                    "featureTitle6": "Electricidad",
+                    "featureContent6": "Planificado",
+                    "featureTitle7": "Irradiación",
+                    "featureContent7": "Planificado",
+                    "featureTitle8": "Fusión",
+                    "featureContent8": "Planificado",
+                    "featureTitle9": "Programación",
+                    "featureContent9": "Planificado",
+                    "progressFor": "Progreso de",
+                    "stagePlanned": "Planeado",
+                    "stageSeeding": "Sembrando",
+                    "stageDeveloping": "En desarrollo",
+                    "stageTesting": "En pruebas",
+                    "stageFinalizing": "Finalizando",
+                    "languageLabel": "Idioma",
+                    "githubLabel": "GitHub",
+                    "curseforgeDownload": "Descargar desde CurseForge",
+                    "modrinthDownload": "Descargar desde Modrinth",
+                    "switchToDark": "Cambiar a modo oscuro",
+                    "switchToLight": "Cambiar a modo claro",
+                    "communityTitle": "Comunidad",
+                    "communityContent": "Vamos a publicar nuestro servidor público de discord en el futuro en algún punto en lo que puede",
+                    "communityContentList": "Recibe actualizaciones del proyecto\nDar retroalimentaciones o sugerencias\nNos informe de los fallos (vamos ver ambos el servidor de discord y fallos de GitHub)\nSimplemente pasar el rato con nosotros",
+                    "downloadTitle": "Descargas",
+                    "downloadContent": "Los enlaces de descarga estarán disponibles aquí cuando se publique Tekora.",
+                    "developerTitle": "Equipo de desarrollodores",
+                    "developers": "Bowen Leng (líder)\nAndy Phan (organizador)\nKenny Lee (contributador mejor)\nBella Rosas\nJan Jasa\nAdvaith",
+                    "artTitle": "Equipo del Arte",
+                    "artists": ""
+                }
+            }
+        </script>
     </body>
 </html>

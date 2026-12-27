@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Search | Official Tekora Website</title>
+        <link rel="stylesheet" type="text/css" href="sheets/sheets.css">
+        <link rel="icon" type="image/x-icon" href="assets/tekora.png">
+        <script src="scripts/search.js" defer></script>
+    </head>
+    <body>
+        <nav class="top-navigation" aria-label="Main navigation">
+            <div class="navigation-links">
+                <a href="guides.html">Guides</a>
+                <a href="wiki.html">Wiki</a>
+                <a href="faq.html">FAQ</a>
+                <a href="addons.html">Addons</a>
+                <a href="documentation.html">Documentation</a>
+                <a href="community.html">Community</a>
+                <form class="navigation-search" action="search.html" method="get" role="search">
+                    <input id="navigation-search-input" name="q" type="search" aria-label="Search the site" placeholder="Search" required>
+                </form>
+            </div>
+            <span class="navigation-divider" aria-hidden="true"></span>
+            <div class="navigation-links navigation-external-links">
+                <a href="studios.html">Visit Studios site</a>
+                <a href="https://www.curseforge.com/" target="_blank" rel="noopener noreferrer">CurseForge</a>
+                <a href="https://modrinth.com/" target="_blank" rel="noopener noreferrer">Modrinth</a>
+            </div>
+        </nav>
+        <main class="site-search-page">
+            <h1>Search the site</h1>
+            <form class="site-search-form" role="search">
+                <label for="site-search-input">Search Tekora pages</label>
+                <div class="site-search-controls">
+                    <input id="site-search-input" name="q" type="search" autocomplete="off" placeholder="Search guides, wiki, FAQ, and more">
+                    <button type="submit">Search</button>
+                </div>
+            </form>
+            <p id="search-status" class="search-status" role="status" aria-live="polite">Loading site pages…</p>
+            <ol id="search-results" class="search-results"></ol>
+        </main>
+    </body>
+</html>

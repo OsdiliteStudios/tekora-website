@@ -1,6 +1,7 @@
 @font-face {
   font-family: 'Minecraftia';
-  src: url('fonts/Minecraftia.woff2') format('woff2'),
+  src: local('Minecraftia'),
+       url('fonts/Minecraftia.woff2') format('woff2'),
        url('fonts/Minecraftia.woff') format('woff'),
        url('fonts/Minecraftia.ttf') format('truetype');
 }
@@ -13,7 +14,7 @@ a:visited {
 }
 
 body {
-    font-family: 'Minecraftia', Courier, monospace;
+    font-family: 'Minecraftia', 'Roboto', 'Helvetica', sans-serif;
     background-color: #1a1a1a;
     color: #fff;
     padding: 20px;
