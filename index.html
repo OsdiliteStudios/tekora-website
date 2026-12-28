@@ -7,6 +7,7 @@
         <script src="scripts/jquery-3.7.1.min.js" defer></script>
         <script src="scripts/scripts.js" defer></script>
         <script src="scripts/intro-progress.js" defer></script>
+        <script src="scripts/intro-carousel.js" defer></script>
         <link rel="stylesheet" type="text/css" a href="sheets/sheets.css" id="css">
         <link rel="icon" type="image/x-icon" href="assets/tekora.png"/>
     </head>
@@ -14,7 +15,7 @@
         <nav class="top-navigation" aria-label="Main navigation">
             <div class="navigation-links">
                 <a href="https://github.com/OsdiliteStudios/Tekora/wiki">Guides</a>
-                <a href="https://github.com/OsdiliteStudios/Tekora/wiki">Wiki</a>
+                <a href="wiki.html">Wiki</a>
                 <a href="https://github.com/OsdiliteStudios/Tekora/wiki">Documentation</a>
                 <a href="#community.html">Community</a>
                 <form class="navigation-search" action="search.html" method="get" role="search">
@@ -37,9 +38,26 @@
         <main class="tekora-page">
             <section class="section-scheme2" id="introduction">
                 <div class="intro-layout">
-                    <div class="content-panel content-panel-right">
-                        <h1 data-i18n="introTitle">Introduction</h1>
-                        <p data-i18n="introContent"></p>
+                    <div class="intro-overview">
+                        <section class="intro-carousel" role="region" aria-roledescription="carousel" aria-label="Tekora project images">
+                            <div class="intro-carousel-frame">
+                                <img id="intro-carousel-image" src="assets/intro-panels/image1.png" alt="Water and dissolved ions displayed in the Tekora interface">
+                                <button id="intro-carousel-previous" class="intro-carousel-button intro-carousel-button-previous" type="button" aria-label="Previous image">&#8592;</button>
+                                <button id="intro-carousel-next" class="intro-carousel-button intro-carousel-button-next" type="button" aria-label="Next image">&#8594;</button>
+                            </div>
+                            <div class="intro-carousel-controls">
+                                <p id="intro-carousel-status" class="intro-carousel-status" aria-live="polite">1 of 3</p>
+                            </div>
+                            <div class="intro-carousel-indicators" role="group" aria-label="Choose an image">
+                                <button class="intro-carousel-indicator" type="button" data-carousel-index="0" aria-label="Show image 1" aria-current="true"></button>
+                                <button class="intro-carousel-indicator" type="button" data-carousel-index="1" aria-label="Show image 2" aria-current="false"></button>
+                                <button class="intro-carousel-indicator" type="button" data-carousel-index="2" aria-label="Show image 3" aria-current="false"></button>
+                            </div>
+                        </section>
+                        <div class="content-panel content-panel-right">
+                            <h1 data-i18n="introTitle">Introduction</h1>
+                            <p data-i18n="introContent"></p>
+                        </div>
                     </div>
                     <div class="simulations-heading">
                         <h2 data-i18n="simulations">Simulations of Tekora</h2>
@@ -137,16 +155,16 @@
                 "en": {
                     "pageTitle": "Official Tekora Website",
                     "welcome": "Welcome to the Tekora mod website!",
-                    "pageIntro": "The page about all things Tekora",
+                    "pageIntro": "--The page about all things Tekora--",
                     "introTitle": "Introduction",
                     "introContent": "Tekora is a Minecraft mod that adds simulations of certain scientific processes into the game while integrating them into gameplay.",
                     "simulations": "Simulations of Tekora",
                     "featureTitle1": "Mechanics",
-                    "featureContent1": "Gears and shafts have torque-based interactions as their behavior. Gears mesh properly, and shafts preserve angular momentum upon being broken.",
+                    "featureContent1": "Gears and shafts with torque-based interactions as their behavior. Gears mesh properly, and shafts preserve angular momentum upon being broken.",
                     "featureTitle2": "Chemistry",
                     "featureContent2": "Reaction recipes (activatable in basins, kiln furnaces, etc.) abide by rate laws to determine speed and reach equilibrium between the reactants and products of chemical reactions.",
                     "featureTitle3": "Thermodynamics",
-                    "featureContent3": "Blocks are capable of transferring heat, and fluids can freeze or boil based on energy and heat of fusion/vaporization. Additionally, fluids are affected by the phase diagram.",
+                    "featureContent3": "Some blocks can of transferring heat, and fluids can freeze or boil based on energy and heat of fusion/vaporization. Additionally, fluids are affected by the phase diagram.",
                     "featureTitle4": "Fluid Dynamics",
                     "featureContent4": "Pipes in Tekora can flow in specific directions based on the fullness of the block in its direction along with being affected by gravity.",
                     "featureTitle5": "Biology",
@@ -184,16 +202,16 @@
                 "es": {
                     "pageTitle": "Sitio oficial de Tekora",
                     "welcome": "¡Bienvenidos al sitio del mod Tekora!",
-                    "pageIntro": "La página trata sobre todas las cosas de Tekora",
+                    "pageIntro": "--La página trata sobre todas las cosas de Tekora--",
                     "introTitle": "Introducción",
                     "introContent": "Tekora es un Minecraft mod que añade las simulaciones de los procesos científicos específicos en el juego mientras al mismo tiempo los integra en la jugabilidad.",
                     "simulations": "Simulaciones de Tekora",
                     "featureTitle1": "Mecánicas",
-                    "featureContent1": "Engranajes y ejes tienen interacciones basadas en par de torsión según su comportamiento. Los engranajes engranan correctamente y los ejes conservan el momento angular.",
+                    "featureContent1": "Engranajes y ejes con interacciones basadas en par de torsión según su comportamiento. Los engranajes engranan correctamente y los ejes conservan el momento angular.",
                     "featureTitle2": "Química",
                     "featureContent2": "Las reacciones químicas (activable en las cuencas, los hornos industriales, y más) acatan por las reglas de la tasa para determinar la velocidad y alcanzar el equilibrio entre los reactivos y los productos de las reacciones químicas.",
                     "featureTitle3": "Termodinámicas",
-                    "featureContent3": "Los bloques tienen la capacidad para transferir el calor y las fluidas pueden congelar o hervir basada en la energía y el calor de fusión o vaporización. Además, el comportamiento de fase puede afectar las fluidas.",
+                    "featureContent3": "Algunos bloques pueden para transferir el calor y las fluidas pueden congelar o hervir basada en la energía y el calor de fusión o vaporización. Además, el comportamiento de fase puede afectar las fluidas.",
                     "featureTitle4": "Dinámica de fluidez",
                     "featureContent4": " Las tuberías pueden fluir en direcciones específicas basadas en el plenitude del bloque en su dirección y la gravedad.",
                     "featureTitle5": "Biología",

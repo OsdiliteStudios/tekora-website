@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Tekora Wiki</title>
+        <link rel="stylesheet" href="sheets/sheets.css">
+        <link rel="icon" type="image/x-icon" href="assets/tekora.png">
+        <script src="scripts/pt-table.js" defer></script>
+        <script src="scripts/wiki.js" defer></script>
+    </head>
+    <body>
+        <nav class="top-navigation" aria-label="Main navigation" data-i18n-aria-label="mainNavigation">
+            <div class="navigation-links">
+                <a href="index.html" data-i18n="home">Home</a>
+                <a href="wiki.html" aria-current="page" data-i18n="wiki">Wiki</a>
+                <a href="https://github.com/OsdiliteStudios/Tekora-docs" data-i18n="docsRepository">Docs repository</a>
+                <form class="navigation-search" action="search.html" method="get" role="search">
+                    <input name="q" type="search" aria-label="Search the site" placeholder="Search" data-i18n-aria-label="siteSearch" data-i18n-placeholder="search" required>
+                </form>
+            </div>
+        </nav>
+        <header class="site-header wiki-header">
+            <div class="page-header-title">
+                <h1 data-i18n="wikiName">Tekora Wiki</h1>
+                <p data-i18n="wikiIntro"></p>
+            </div>
+        </header>
+        <main class="wiki-shell">
+            <aside class="wiki-sidebar" aria-label="Wiki pages" data-i18n-aria-label="wikiPages">
+                <a class="wiki-home-link" href="wiki.html" data-i18n="wikiHome">Wiki home</a>
+                <label class="wiki-search-label" for="wiki-search" data-i18n="findPage">Find a page</label>
+                <input id="wiki-search" class="wiki-search" type="search" autocomplete="off" placeholder="Search wiki pages" data-i18n-placeholder="wikiSearchPlaceholder">
+                <p id="wiki-navigation-status" class="wiki-navigation-status" role="status" aria-live="polite" data-i18n="loadingPages">Loading wiki pages…</p>
+                <nav id="wiki-navigation" class="wiki-navigation" aria-label="Wiki contents" data-i18n-aria-label="wikiContents"></nav>
+            </aside>
+            <section class="wiki-main" aria-label="Wiki article" data-i18n-aria-label="wikiArticle">
+                <div class="wiki-toolbar">
+                    <nav id="wiki-breadcrumbs" class="wiki-breadcrumbs" aria-label="Breadcrumb" data-i18n-aria-label="breadcrumb"></nav>
+                    <label class="wiki-language-control" for="wiki-language">
+                        <span data-i18n="language">Language</span>
+                        <select id="wiki-language" class="wiki-language">
+                            <option value="en">English</option>
+                        </select>
+                    </label>
+                </div>
+                <article id="wiki-article" class="wiki-article" aria-live="polite">
+                    <p data-i18n="loadingWiki">Loading the wiki…</p>
+                </article>
+                <p id="wiki-source" class="wiki-source"></p>
+            </section>
+        </main>
+        <template id="wiki-home-intro-template">
+            <h1 data-i18n="homeHeading">Explore the wiki</h1>
+            <p data-i18n="homeIntro">Choose a section to browse articles available in your selected language.</p>
+        </template>
+        <template id="wiki-home-category-template">
+            <section class="wiki-home-category">
+                <h2 data-wiki-category></h2>
+                <ul data-wiki-pages></ul>
+            </section>
+        </template>
+        <template id="wiki-navigation-group-template">
+            <section class="wiki-navigation-group">
+                <h2></h2>
+                <ul></ul>
+            </section>
+        </template>
+        <template id="wiki-materials-template">
+            <section id="materials" class="wiki-home-category wiki-materials-category">
+                <h2 data-i18n="materials">Materials</h2>
+                <p data-i18n="periodicTableDescription">Select an element to open its article. Muted elements do not have an article in this language.</p>
+                <div class="wiki-periodic-scroll" role="region" aria-label="Periodic table" data-i18n-aria-label="periodicTable" tabindex="0">
+                    <div id="periodic-table" class="wiki-periodic-table" role="group" aria-label="Periodic table" data-i18n-aria-label="periodicTable"></div>
+                </div>
+                <p data-i18n="periodicTableUnavailable" data-periodic-table-unavailable hidden>The periodic table could not be loaded.</p>
+                <details class="wiki-other-materials" data-other-materials hidden>
+                    <summary data-i18n="otherMaterials">Other material articles</summary>
+                    <ul></ul>
+                </details>
+            </section>
+        </template>
+        <script id="wiki-translations" type="application/json">
+            {
+                "en": {
+                    "wikiName": "Tekora Wiki",
+                    "home": "Home",
+                    "wiki": "Wiki",
+                    "wikiHome": "Wiki home",
+                    "docsRepository": "Docs repository",
+                    "siteSearch": "Search the site",
+                    "search": "Search",
+                    "mainNavigation": "Main navigation",
+                    "wikiPages": "Wiki pages",
+                    "findPage": "Find a page",
+                    "wikiSearchPlaceholder": "Search wiki pages",
+                    "loadingPages": "Loading wiki pages…",
+                    "wikiContents": "Wiki contents",
+                    "wikiArticle": "Wiki article",
+                    "breadcrumb": "Breadcrumb",
+                    "language": "Language",
+                    "loadingWiki": "Loading the wiki…",
+                    "wikiIntro": "Welcome to the Tekora wiki, this is a wiki about all the blocks, items, and mechanics of the mod!",
+                    "homeHeading": "Tekora Wiki Homepage",
+                    "homeIntro": "Welcome to the official wiki of the Tekora mod. Tekora is a fairly complicated mod that has many interconnected mechanisms that makes things work together, ranging from physical affects to cell growth. This wiki aims to document as many of Tekora's numerous gameplay mechanics as possible.",
+                    "materials": "Materials",
+                    "periodicTable": "Periodic table",
+                    "periodicTableDescription": "Select an element to open its article. Muted elements do not have an article in this language.",
+                    "periodicTableUnavailable": "The periodic table could not be loaded.",
+                    "otherMaterials": "Other material articles",
+                    "pagesAvailable": "{count} pages available.",
+                    "pageNotAvailable": "Page not available",
+                    "pageUnavailableMessage": "This page is not available.",
+                    "articleLoadFailed": "Could not load this page",
+                    "articleLoadError": "Check your connection and try again. The wiki content is fetched from the Tekora docs repository.",
+                    "indexLoadFailed": "The wiki index could not be loaded.",
+                    "wikiUnavailable": "Wiki unavailable",
+                    "wikiUnavailableTryAgain": "The wiki could not connect to GitHub. Try reloading the page.",
+                    "editArticle": "Edit this page on GitHub",
+                    "elementOpen": "{name}, atomic number {number}. Open article.",
+                    "elementMissing": "{name}, atomic number {number}. No article is available in this language."
+                },
+                "es": {
+                    "wikiName": "Wiki de Tekora",
+                    "home": "Inicio",
+                    "wiki": "Wiki",
+                    "wikiHome": "Inicio de la wiki",
+                    "docsRepository": "Repositorio de documentación",
+                    "siteSearch": "Buscar en el sitio",
+                    "search": "Buscar",
+                    "mainNavigation": "Navegación principal",
+                    "wikiPages": "Páginas de la wiki",
+                    "findPage": "Buscar una página",
+                    "wikiSearchPlaceholder": "Buscar páginas de la wiki",
+                    "loadingPages": "Cargando páginas de la wiki…",
+                    "wikiContents": "Contenido de la wiki",
+                    "wikiArticle": "Artículo de la wiki",
+                    "breadcrumb": "Ruta de navegación",
+                    "language": "Idioma",
+                    "loadingWiki": "Cargando la wiki…",
+                    "wikiIntro": "Bienvenidos al wiki de Tekora. ¡Esto es un wiki sobre todos los bloques, ítemes, y mecánicas del mod!",
+                    "homeHeading": "Página Principal de Tekora",
+                    "homeIntro": "Bienvenidos al wiki oficial del Tekora mod. Tekora es un mod bastante complicado que tiene muchos mecanismos interconectados los que permiten funcionar juntos, desde los afectos físicos al crecimiento de célula. Este wiki tiene como abjectivo documentar tan muchos de los mecanismos de jugabilidad de Tekora como posible.",
+                    "materials": "Materiales",
+                    "periodicTable": "Tabla periódica",
+                    "periodicTableDescription": "Selecciona un elemento para abrir su artículo. Los elementos atenuados no tienen un artículo en este idioma.",
+                    "periodicTableUnavailable": "No se pudo cargar la tabla periódica.",
+                    "otherMaterials": "Otros artículos de materiales",
+                    "pagesAvailable": "Hay {count} páginas disponibles.",
+                    "pageNotAvailable": "Página no disponible",
+                    "pageUnavailableMessage": "Esta página no está disponible.",
+                    "articleLoadFailed": "No se pudo cargar esta página",
+                    "articleLoadError": "Comprueba tu conexión e inténtalo de nuevo. El contenido se carga desde el repositorio de Tekora.",
+                    "indexLoadFailed": "No se pudo cargar el índice de la wiki.",
+                    "wikiUnavailable": "Wiki no disponible",
+                    "wikiUnavailableTryAgain": "No se pudo conectar con GitHub. Vuelve a cargar la página.",
+                    "editArticle": "Editar esta página en GitHub",
+                    "elementOpen": "{name}, número atómico {number}. Abrir artículo.",
+                    "elementMissing": "{name}, número atómico {number}. No hay un artículo disponible en este idioma."
+                },
+                "fr": {
+                    "wikiName": "Wiki Tekora",
+                    "home": "Accueil",
+                    "wiki": "Wiki",
+                    "wikiHome": "Accueil du wiki",
+                    "docsRepository": "Dépôt de documentation",
+                    "siteSearch": "Rechercher sur le site",
+                    "search": "Rechercher",
+                    "mainNavigation": "Navigation principale",
+                    "wikiPages": "Pages du wiki",
+                    "findPage": "Rechercher une page",
+                    "wikiSearchPlaceholder": "Rechercher dans le wiki",
+                    "loadingPages": "Chargement des pages du wiki…",
+                    "wikiContents": "Sommaire du wiki",
+                    "wikiArticle": "Article du wiki",
+                    "breadcrumb": "Fil d'Ariane",
+                    "language": "Langue",
+                    "loadingWiki": "Chargement du wiki…",
+                    "wikiIntro": "Bienvenue sur le wiki de Tekora. C'est un wiki sur tous les blocs, les articules, et les mecaniques du mod!",
+                    "homeHeading": "Explorer le wiki",
+                    "homeIntro": "Bienvenue au wiki officiel du Tekora mod. Tekora est assez un mod compliqué qui a beaucoup des mécanismes interconnectés qui permet aux éléments de fonctionner ensemble, depuis des effects physiques à la croissance cellulaire. Ce wiki vise à documenter bon nombre des mecaniques de gameplay dans Tekora comme possible.",
+                    "materials": "Matériaux",
+                    "periodicTable": "Tableau périodique",
+                    "periodicTableDescription": "Sélectionnez un élément pour ouvrir son article. Les éléments estompés n'ont pas d'article dans cette langue.",
+                    "periodicTableUnavailable": "Impossible de charger le tableau périodique.",
+                    "otherMaterials": "Autres articles sur les matériaux",
+                    "pagesAvailable": "{count} pages disponibles.",
+                    "pageNotAvailable": "Page indisponible",
+                    "pageUnavailableMessage": "Cette page n'est pas disponible.",
+                    "articleLoadFailed": "Impossible de charger cette page",
+                    "articleLoadError": "Vérifiez votre connexion et réessayez. Le contenu est chargé depuis le dépôt Tekora.",
+                    "indexLoadFailed": "Impossible de charger l'index du wiki.",
+                    "wikiUnavailable": "Wiki indisponible",
+                    "wikiUnavailableTryAgain": "Connexion à GitHub impossible. Rechargez la page.",
+                    "editArticle": "Modifier cette page sur GitHub",
+                    "elementOpen": "{name}, numéro atomique {number}. Ouvrir l'article.",
+                    "elementMissing": "{name}, numéro atomique {number}. Aucun article n'est disponible dans cette langue."
+                }
+            }
+        </script>
+    </body>
+</html>

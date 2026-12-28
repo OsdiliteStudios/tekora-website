@@ -120,33 +120,46 @@ const elements = [
     { number: 118, symbol: 'Og', name: 'Oganesson', weight: 294, category: 'unknown', row: 7, column: 18 }
 ];
 
-const table = document.getElementById('periodic-table');
+window.TEKORA_PERIODIC_ELEMENTS = elements;
 
-// Dynamic DOM Node generation 
-elements.forEach(el => {
-    const card = document.createElement('div');
-    card.classList.add('element-card', el.category);
-    
-    // Explicit placement via CSS Grid line markers
-    card.style.gridRowStart = el.row;
-    card.style.gridColumnStart = el.column;
+window.renderTekoraPeriodicTable = (table, materialPages, language, makePageUrl, messages = {}) => {
+    const elementPages = materialPages.filter((page) => page.category === "materials"
+        && page.repositoryDirectory.toLowerCase() === "materials/elements");
+    const formatMessage = (template, element) => (template || "{name}")
+        .replace(/\{name\}/g, element.name)
+        .replace(/\{number\}/g, String(element.number));
 
-    card.innerHTML = `
-        <span class="atomic-number">${el.number}</span>
-        <span class="symbol">${el.symbol}</span>
-        <span class="name">${el.name}</span>
-    `;
+    table.replaceChildren();
+    elements.forEach((element) => {
+        const localizedPage = elementPages.find((page) => page.language === language
+            && page.slug === element.name.toLowerCase());
+        const page = localizedPage;
+        const cell = document.createElement(page ? "a" : "div");
+        cell.classList.add(
+            "element-card",
+            element.category,
+            page ? "is-available" : "is-unavailable"
+        );
+        cell.style.gridRowStart = element.row;
+        cell.style.gridColumnStart = element.column;
+        cell.setAttribute("aria-label", page
+            ? formatMessage(messages.open, element)
+            : formatMessage(messages.missing, element));
+        cell.title = page ? formatMessage(messages.open, element) : formatMessage(messages.missing, element);
 
-    var num = el.number;
-    var link;
-    if (num === 43 || num === 61 || (85 <= num && num <= 87) || num > 96) {
-        link = "materials/misc-elements.html";
-    } else {
-        var name = el.name.toLowerCase();
-        link = "materials/" + name + ".html";
-    }
+        if (page) cell.href = makePageUrl(page, page.language).href;
+        else cell.setAttribute("aria-disabled", "true");
 
-    // Interactivity: Event listener configuration
-    card.addEventListener('click', () => open(link));
-    table.appendChild(card);
-});
+        const atomicNumber = document.createElement("span");
+        atomicNumber.className = "atomic-number";
+        atomicNumber.textContent = element.number;
+        const symbol = document.createElement("span");
+        symbol.className = "symbol";
+        symbol.textContent = element.symbol;
+        const name = document.createElement("span");
+        name.className = "name";
+        name.textContent = element.name;
+        cell.append(atomicNumber, symbol, name);
+        table.append(cell);
+    });
+};
