@@ -8,16 +8,13 @@
 
     const slides = [
         {
-            src: "assets/intro-panels/image1.png",
-            alt: "Water and dissolved ions displayed in the Tekora interface"
+            src: "assets/intro-panels/image1.png"
         },
         {
-            src: "assets/intro-panels/image2.png",
-            alt: "A heated block displaying a temperature reading in Tekora"
+            src: "assets/intro-panels/image2.png"
         },
         {
-            src: "assets/intro-panels/image3.png",
-            alt: "Interlocking gears in a Tekora mechanical setup"
+            src: "assets/intro-panels/image3.png"
         }
     ];
 
