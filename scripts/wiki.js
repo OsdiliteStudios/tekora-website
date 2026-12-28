@@ -67,7 +67,8 @@ const currentRoute = () => {
     const relativePath = url.pathname.startsWith(siteBase.pathname)
         ? url.pathname.slice(siteBase.pathname.length).replace(/^\/+|\/+$/g, "")
         : "";
-    const routeMatch = relativePath.match(/^wiki\/([a-z0-9-]+)\/([a-z0-9-]+)$/i);
+    const routeMatch = relativePath.match(/^wiki\/([a-z0-9-]+)\/([a-z0-9-]+)$/i)
+        || (url.searchParams.get("path") || "").match(/^([a-z0-9-]+)\/([a-z0-9-]+)$/i);
     if (routeMatch) {
         return { category: routeMatch[1].toLowerCase(), slug: routeMatch[2].toLowerCase(), language };
     }

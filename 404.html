@@ -18,6 +18,7 @@
                 target.searchParams.set("path", `${category}/${page}`);
                 const language = new URLSearchParams(window.location.search).get("lang");
                 if (language) target.searchParams.set("lang", language);
+                target.hash = window.location.hash;
                 window.location.replace(target.href);
             })();
         </script>

@@ -1,3 +1,5 @@
+import "./scripts.js";
+
 const searchForm = document.querySelector(".site-search-form");
 const searchInput = document.getElementById("site-search-input");
 const searchStatus = document.getElementById("search-status");

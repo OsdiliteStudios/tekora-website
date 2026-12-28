@@ -3,9 +3,10 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Search | Official Tekora Website</title>
+        <title data-i18n="searchTitle">Search | Official Tekora Website</title>
         <link rel="stylesheet" type="text/css" href="sheets/sheets.css">
         <link rel="icon" type="image/x-icon" href="assets/tekora.png">
+        <script src="scripts/scripts.js" defer></script>
         <script src="scripts/search.js" defer></script>
     </head>
     <body>
@@ -29,9 +30,8 @@
             </div>
         </nav>
         <main class="site-search-page">
-            <h1>Search the site</h1>
+            <h1>Search Results</h1>
             <form class="site-search-form" role="search">
-                <label for="site-search-input">Search Tekora pages</label>
                 <div class="site-search-controls">
                     <input id="site-search-input" name="q" type="search" autocomplete="off" placeholder="Search guides, wiki, FAQ, and more">
                     <button type="submit">Search</button>
@@ -40,5 +40,51 @@
             <p id="search-status" class="search-status" role="status" aria-live="polite">Loading site pages…</p>
             <ol id="search-results" class="search-results"></ol>
         </main>
+        <footer class="site-footer">
+            <div class="site-footer-content">
+                <nav class="footer-links" aria-label="Footer links">
+                    <a class="footer-button footer-github" href="https://github.com/OsdiliteStudios/Tekora">
+                        <img src="assets/github.png" alt="" aria-hidden="true">
+                        <span data-i18n="githubLabel">GitHub</span>
+                    </a>
+                    <button class="footer-button" id="curseforge-download" type="button" disabled data-i18n="curseforgeDownload">CurseForge download</button>
+                    <button class="footer-button" id="modrinth-download" type="button" disabled data-i18n="modrinthDownload">Modrinth download</button>
+                </nav>
+                <div class="footer-settings">
+                    <div class="footer-language-control">
+                        <label for="language-setting" data-i18n="languageLabel">Language</label>
+                        <select id="language-setting" class="footer-language" aria-label="Language">
+                            <option value="en">English</option>
+                            <option value="es">Español</option>
+                        </select>
+                    </div>
+                    <button id="theme-toggle" class="footer-button theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+                        Switch to dark mode
+                    </button>
+                </div>
+            </div>
+        </footer>
+        <script type="application/json" id="site-translations">
+            {
+                "en": {
+                    "searchTitle": "Search | Official Tekora Website",
+                    "languageLabel": "Language",
+                    "githubLabel": "GitHub",
+                    "curseforgeDownload": "CurseForge download",
+                    "modrinthDownload": "Modrinth download",
+                    "switchToDark": "Switch to dark mode",
+                    "switchToLight": "Switch to light mode"
+                },
+                "es": {
+                    "searchTitle": "Busca | Sitio Oficial de Tekora",
+                    "languageLabel": "Idioma",
+                    "githubLabel": "GitHub",
+                    "curseforgeDownload": "Descargar desde CurseForge",
+                    "modrinthDownload": "Descargar desde Modrinth",
+                    "switchToDark": "Cambiar a modo oscuro",
+                    "switchToLight": "Cambiar a modo claro"
+                }
+            }
+        </script>
     </body>
 </html>
